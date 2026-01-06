@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Picks Blog - Honest Product Reviews</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --amazon-orange: #FF9900;
+            --amazon-blue: #232F3E;
+            --amazon-light: #37475A;
+            --text-dark: #0F1111;
+            --text-gray: #565959;
+            --bg-light: #EAEDED;
+        }
+        
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: var(--amazon-blue);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span { color: var(--amazon-orange); }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: var(--amazon-orange);
+            color: var(--amazon-blue);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--amazon-blue) 0%, var(--amazon-light) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            max-width: 500px;
+            margin: 2rem auto 0;
+        }
+        
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .search-bar button {
+            background: var(--amazon-orange);
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        /* Affiliate Disclosure Banner */
+        .disclosure-banner {
+            background: #FFF8E7;
+            border: 1px solid var(--amazon-orange);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+        
+        .disclosure-banner strong {
+            color: var(--amazon-orange);
+        }
+        
+        /* Category Pills */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-pill {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+        }
+        
+        .category-pill:hover, .category-pill.active {
+            background: var(--amazon-orange);
+            color: white;
+            border-color: var(--amazon-orange);
+        }
+        
+        /* Product Review Card */
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-badge {
+            display: inline-block;
+            background: var(--amazon-orange);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .product-card h2 a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .product-card h2 a:hover {
+            color: var(--amazon-orange);
+        }
+        
+        .product-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .rating {
+            color: var(--amazon-orange);
+        }
+        
+        .product-card p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .pros h4 { color: #067D62; }
+        .cons h4 { color: #B12704; }
+        
+        .pros li, .cons li {
+            margin-left: 1.2rem;
+            margin-top: 0.3rem;
+        }
+        
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #B12704;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-gray);
+        }
+        
+        .amazon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+            border: 1px solid #a88734;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .amazon-btn:hover {
+            background: linear-gradient(to bottom, #f5d78e, #eeb933);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-widget h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--amazon-orange);
+        }
+        
+        .popular-list {
+            list-style: none;
+        }
+        
+        .popular-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .popular-list a {
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+        
+        .popular-list a:hover {
+            color: var(--amazon-orange);
+        }
+        
+        .newsletter-form input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .newsletter-form button {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--amazon-orange);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--amazon-blue);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: var(--amazon-orange);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--amazon-orange);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+        }
+        
+        .amazon-disclaimer {
+            background: var(--amazon-light);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Smart<span>Picks</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Deals</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find the Best Products on Amazon</h1>
+        <p>Honest reviews, expert recommendations, and the best deals - all in one place.</p>
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" placeholder="Search for product reviews...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <main>
+            <!-- Affiliate Disclosure -->
+            <div class="disclosure-banner">
+                <strong><i class="fas fa-info-circle"></i> Affiliate Disclosure:</strong> 
+                As an Amazon Associate, I earn from qualifying purchases. This means if you click on a link and make a purchase, I may receive a small commission at no extra cost to you.
+            </div>
+            
+            <!-- Categories -->
+            <div class="categories">
+                <a href="#" class="category-pill active">All</a>
+                <a href="#" class="category-pill">Electronics</a>
+                <a href="#" class="category-pill">Home & Kitchen</a>
+                <a href="#" class="category-pill">Health & Fitness</a>
+                <a href="#" class="category-pill">Fashion</a>
+                <a href="#" class="category-pill">Books</a>
+                <a href="#" class="category-pill">Gaming</a>
+            </div>
+            
+            <!-- Product Review Card 1 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-image fa-3x"></i> [Product Image]
+                </div>
+                <div class="product-content">
+                    <span class="product-badge">⭐ Editor's Choice</span>
+                    <h2><a href="#">Best Wireless Earbuds of 2026 - Complete Review</a></h2>
+                    <div class="product-meta">
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5/5
+                        </span>
+                        <span><i class="far fa-calendar"></i> Jan 6, 2026</span>
+                        <span><i class="far fa-clock"></i> 8 min read</span>
+                    </div>
+                    <p>After testing 20+ wireless earbuds, we've found the best options for every budget. Here's our comprehensive breakdown of sound quality, comfort, battery life, and value...</p>
+                    
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4><i class="fas fa-check-circle"></i> Pros</h4>
+                            <ul>
+                                <li>Excellent sound quality</li>
+                                <li>8+ hours battery life</li>
+                                <li>Comfortable fit</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4><i class="fas fa-times-circle"></i> Cons</h4>
+                            <ul>
+                                <li>No wireless charging</li>
+                                <li>Limited color options</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="price-section">
+                        <span class="price">$79.99</span>
+                        <span class="original-price">$129.99</span>
+                        <span style="color: #067D62; font-weight: bold;">38% OFF</span>
+                    </div>
+                    
+                    <a href="#" class="amazon-btn">
+                        <i class="fab fa-amazon"></i> Check Price on Amazon
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Product Review Card 2 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-image fa-3x"></i> [Product Image]
+                </div>
+                <div class="product-content">
+                    <span class="product-badge" style="background: #067D62;">🔥 Best Value</span>
+                    <h2><a href="#">Top 10 Smart Home Devices Worth Buying</a></h2>
+                    <div class="product-meta">
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            4.0/5
+                        </span>
+                        <span><i class="far fa-calendar"></i> Jan 5, 2026</span>
+                        <span><i class="far fa-clock"></i> 12 min read</span>
+                    </div>
+                    <p>Transform your home into a smart home without breaking the bank. We've tested the most popular devices to help you make the right choice...</p>
+                    
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4><i class="fas fa-check-circle"></i> Pros</h4>
+                            <ul>
+                                <li>Easy installation</li>
+                                <li>Works with Alexa</li>
+                                <li>Energy efficient</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4><i class="fas fa-times-circle"></i> Cons</h4>
+                            <ul>
+                                <li>Requires WiFi</li>
+                                <li>Monthly subscription</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="price-section">
+                        <span class="price">$49.99</span>
+                        <span class="original-price">$69.99</span>
+                    </div>
+                    
+                    <a href="#" class="amazon-btn">
+                        <i class="fab fa-amazon"></i> Check Price on Amazon
+                    </a>
+                </div>
+            </article>
+        </main>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <h3>🔥 Popular Reviews</h3>
+                <ul class="popular-list">
+                    <li><a href="#">Best Laptops Under $1000</a></li>
+                    <li><a href="#">Top Robot Vacuums 2026</a></li>
+                    <li><a href="#">Kitchen Gadgets That Save Time</a></li>
+                    <li><a href="#">Best Fitness Trackers</a></li>
+                    <li><a href="#">Gaming Chairs Comparison</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3>📧 Newsletter</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">Get the best deals sent to your inbox!</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3>🏷️ Today's Deals</h3>
+                <ul class="popular-list">
+                    <li><a href="#">50% off Electronics</a></li>
+                    <li><a href="#">Kitchen Deals</a></li>
+                    <li><a href="#">Book Discounts</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Home & Kitchen</a></li>
+                    <li><a href="#">Health & Fitness</a></li>
+                    <li><a href="#">Fashion</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Buying Guides</a></li>
+                    <li><a href="#">Comparison Charts</a></li>
+                    <li><a href="#">Deal Alerts</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="amazon-disclaimer">
+            <p><strong>Amazon Affiliate Disclaimer:</strong> SmartPicks is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartPicks. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
